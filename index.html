@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Phase 1: Intro Screen */
+        #phase1 {
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        #phase1 h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+            transform: scale(1.05);
+        }
+
+        /* Phase 2: Envelope Screen */
+        #phase2 {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-10px);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #e0e0e0;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 100px solid transparent;
+            border-left: 150px solid #f2f2f2;
+            border-right: 150px solid #f2f2f2;
+            border-bottom: 100px solid #f2f2f2;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 120px solid #d1d1d1;
+            transform-origin: top;
+            transition: transform 0.4s 0.2s;
+            z-index: 3;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.5s, height 0.5s;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* Animation Classes */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-150px);
+            height: 350px;
+            z-index: 2;
+        }
+
+        .instruction {
+            margin-top: 30px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Phase 1 -->
+    <div id="phase1">
+        <h1>Letter for Sad</h1>
+        <button onclick="goToLetter()">Go to Letter</button>
+    </div>
+
+    <!-- Phase 2 -->
+    <div id="phase2">
+        <div class="envelope-wrapper" onclick="openLetter(this)">
+            <div class="flap"></div>
+            <div class="envelope"></div>
+            <div class="letter">
+                <p>Dear Friend,</p>
+                <p>I was deeply saddened to hear about your accident. I am truly sorry that I found out so late; please forgive my delayed response.</p>
+                <p>I hope you are finding strength during this difficult time. My heart goes out to you, and I am praying for your quick recovery. May Allah grant you complete health and shifa soon. Ameen.</p>
+                <p>Stay strong,</p>
+                <p>[Your Name]</p>
+            </div>
+        </div>
+        <p class="instruction">Tap the envelope to open</p>
+    </div>
+
+    <script>
+        function goToLetter() {
+            const p1 = document.getElementById('phase1');
+            const p2 = document.getElementById('phase2');
+
+            // Fade out phase 1
+            p1.style.opacity = '0';
+            
+            setTimeout(() => {
+                p1.classList.add('hidden');
+                p2.style.display = 'flex';
+                // Trigger fade in for phase 2
+                setTimeout(() => {
+                    p2.style.opacity = '1';
+                }, 50);
+            }, 500);
+        }
+
+        function openLetter(element) {
+            element.classList.toggle('open');
+            const instruction = document.querySelector('.instruction');
+            if(element.classList.contains('open')) {
+                instruction.style.opacity = '0';
+            } else {
+                instruction.style.opacity = '1';
+            }
+        }
+    </script>
+</body>
+</html>
